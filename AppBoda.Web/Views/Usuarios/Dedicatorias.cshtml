@@ -1,0 +1,56 @@
+﻿@model IEnumerable<AppBoda.Domain.Entities.Dedicatoria>
+
+@{
+    ViewData["Title"] = "Dedicatorias";
+}
+
+<section class="dedicatorias-header position-relative">
+    <div class="parallax-bg"></div>
+    <div class="header-content text-center">
+        <h1 class="display-4 fw-bold">¡Escribe tus mejores deseos para los novios!</h1>
+    </div>
+</section>
+
+<section class="my-4">
+    <div class="container">
+        @if (ViewBag.Usuario.Dedicatoria != null)
+        {
+            var miDedicatoria = ViewBag.Usuario.Dedicatoria;
+            <div class="card shadow-sm">
+                <div class="mi-dedicatoria-card">
+                    <p>@miDedicatoria.Contenido</p>
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="@Url.Action("CrearDedicatoria", "Usuarios")" class="btn-primary-custom-sm">Editar</a>
+                        <a href="@Url.Action("DeleteDedicatoria", "Usuarios")" class="btn-light-custom-sm">Eliminar</a>                        
+                    </div>
+                </div>
+                <span class="text-center text-secondary">Mi dedicatoria</span>
+            </div>
+        }
+        else
+        {
+            <div class="text-center">
+                <a href="@Url.Action("CrearDedicatoria", "Usuarios")" class="btn-nuevo-elemento"><i class="fa-solid fa-feather"></i> Crear mi dedicatoria</a>
+            </div>
+        }
+    </div>
+</section>
+<br />
+<section>
+    <div class="container">
+        <div class="row row-cols-1 row-cols-md-1 row-cols-lg-1 g-4">
+            @if (Model.Count() > 0)
+            {
+                <h2 class="text-center mb-4">Todas las dedicatorias</h2>
+                @foreach (var dedicatoria in Model)
+                {
+                    <partial name="Shared/_DedicatoriaPartial" model="dedicatoria" />
+                }
+            }
+            else
+            {
+                <p class="text-center">Aún no hay dedicatorias</p>
+            }
+        </div>
+    </div>
+</section>

@@ -1,0 +1,12 @@
+﻿@model AppBoda.Domain.Entities.Dedicatoria
+
+<div class="card mb-3 dedicatoria-card">
+    <p class="card-text contenido-dedicatoria">@Model.Contenido</p>
+    <a class="publicacion-card-link" asp-controller="Usuarios" asp-action="Details" asp-route-id=@Model.AutorId>
+        <div class="d-flex align-items-center mt-3">
+            <img src="@Model.Autor.UrlFotoPerfil" alt="Foto de @Model.Autor"
+                 class="rounded-circle me-2" style="width: 40px; height: 40px; object-fit: cover;" />
+            <span class="nombre-autor">@Model.Autor</span>
+        </div>
+    </a>
+</div>

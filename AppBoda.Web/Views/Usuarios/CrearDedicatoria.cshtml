@@ -1,0 +1,30 @@
+﻿@{
+    var hayDedicatoria = ViewBag.Contenido != null;
+    ViewBag.Title = hayDedicatoria ? "Editar Dedicatoria" : "Crear Dedicatoria";
+}
+
+<section class="dedicatoria-header text-center mb-4">
+    <h1>@(hayDedicatoria ? "Editar tu dedicatoria" : "Crear una dedicatoria")</h1>
+</section>
+
+<section class="dedicatoria-form">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <form asp-action="CrearDedicatoria" method="post" onsubmit="showUploadIcon()">
+                <div class="form-group mb-3">
+                    <label for="contenido" class="form-label">Dedicatoria</label>
+                    <textarea id="contenido" name="contenido" class="form-control" rows="4" required>@ViewBag.Contenido</textarea>
+                    <span validation-for="contenido" class="text-danger"></span>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Dedicatorias" class="btn btn-cancel-custom">
+                        <i class="fas fa-arrow-left"></i> Cancelar
+                    </a>
+                    <button id="upload-btn" type="submit" class="btn btn-primary-custom">
+                        <i class="fas fa-save"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

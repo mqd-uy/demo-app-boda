@@ -1,0 +1,11 @@
+@{
+    ViewData["Title"] = "404";
+}
+
+<section class="error-page d-flex flex-column justify-content-center align-items-center min-vh-100 text-center">
+    <h1 class="display-4 fw-bold mb-3">¡Oops! Página no encontrada</h1>
+    <p class="mb-4 text-secondary">@(ViewBag.ErrorMessage ?? "Lo sentimos, la página que buscas no existe o fue movida.")</p>
+    <a class="btn btn-primary-custom" href="@Url.Action("Index", "Publicaciones")">
+        <i class="fas fa-home me-2"></i> Volver al inicio
+    </a>
+</section>

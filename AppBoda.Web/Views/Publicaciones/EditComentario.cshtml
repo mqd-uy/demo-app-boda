@@ -1,0 +1,43 @@
+﻿@model AppBoda.Domain.Entities.Comentario
+
+@{
+    ViewData["Title"] = "Editar Comentario";
+}
+
+<section class="editar-comentario-header text-center mb-4">
+    <h1>Editar Comentario</h1>
+</section>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="comentario-detalle">
+            <form asp-action="EditComentario" method="post" onsubmit="showUploadIcon()">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="AutorId" />
+                <input type="hidden" asp-for="PublicacionId" />
+
+                <div class="form-group mb-3">
+                    <label asp-for="Texto" class="form-label">Texto del Comentario</label>
+                    <textarea asp-for="Texto" class="form-control" rows="3" required></textarea>
+                    <span asp-validation-for="Texto" class="text-danger"></span>
+                </div>
+
+                <div class="form-group d-flex justify-content-between">
+                    <a asp-action="Details" asp-route-id="@Model.PublicacionId" class="btn btn-cancel-custom">
+                        <i class="fas fa-arrow-left"></i> Cancelar
+                    </a>
+                    <button id="upload-btn" type="submit" class="btn btn-primary-custom me-2">
+                        <i class="fas fa-save"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

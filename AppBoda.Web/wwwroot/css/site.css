@@ -1,0 +1,640 @@
+/* General */
+body {
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #666666;
+    background-color: #f6f4f2;
+}
+
+    /* Flexbox layout for sticky footer */
+    body.d-flex.flex-column {
+        min-height: 100vh;
+    }
+
+.navbar-brand {
+    font-size: 1.7rem;
+    font-weight: bold;
+    font-family: cursive;
+    color: #ba6a68 !important;
+    -webkit-text-stroke: 0.2px #a94442;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.navbar-toggler {
+    background-color: rgba(255, 255, 255, 0.6); /* Botón más visible */
+    border: none;
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba%28100, 100, 100, 1%29' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+.nav-link {
+    font-weight: 600;
+    color: #ba6a68 !important;
+    /*-webkit-text-stroke: 0.2px #a94442;*/
+    transition: color 0.2s ease-in-out;
+}
+
+    .nav-link:hover {
+        color: #bca08f !important; /* Resaltado en hover */
+    }
+
+.footer {
+    background-image: url('/img/banner-footer.jpg');
+    width: 100%;
+    color: #bca08f;
+    text-align: center;
+    padding: 10px 0;
+    box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+    background-blend-mode: overlay;
+    background-color: #ffffff66;
+}
+
+header {
+    background-image: url('/img/banner-header.jpg');
+    background-size: contain;
+    background-attachment: fixed;
+    background-blend-mode: overlay;
+    background-color: #ffffff7f;
+}
+
+.nav-bar a {
+    text-decoration: none;
+    color: #FFFFFF;
+    font-weight: bold;
+}
+
+main {
+    padding: 20px;
+}
+
+    main.flex-grow-1 {
+        flex: 1;
+    }
+
+/* Header de dedicatorias */
+.dedicatorias-header {
+    text-align: center;
+    position: relative;
+    color: white;
+    margin-bottom: 20px;
+}
+
+    .dedicatorias-header .background-image {
+        background-image: url('/img/dedicatoria_fondo.jpg');
+        background-size: cover;
+        background-position: center;
+        height: 300px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .dedicatorias-header h1 {
+        font-size: 36px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+/* Fondo parallax */
+.parallax-bg {
+    background-image: url('/img/dedicatoria_fondo.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    height: 300px;
+    filter: blur(3px);
+    position: relative;
+    z-index: 1;
+}
+
+.header-content {
+    color: #f6f4f2;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+/* Dedicatoria propia */
+.mi-dedicatoria-card {
+    background: white;
+    padding: 8px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin: 4px 6px;
+}
+
+/* Lista de dedicatorias */
+.dedicatorias-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.dedicatoria-card {
+    background-image: url('/img/dedicatoria_card.jpg');
+    background-size: 200px;
+    background-position: center;
+    background-repeat: repeat;
+    background-blend-mode: overlay; /* Mezcla el fondo con el color */
+    background-color: rgba(246, 244, 242, 0.9); /* Fondo claro con transparencia */
+    border-radius: 10px;
+    padding: 10px 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    /*background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;*/
+}
+
+    .dedicatoria-card img:hover {
+        transform: scale(1.1);
+        border-color: #bca08f;
+    }
+
+.contenido-dedicatoria {
+    font-family: 'Dancing Script', cursive; /* Estilo manuscrito */
+    font-size: 1.5rem;
+    color: #333; /* Texto oscuro para contraste */
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+    .contenido-dedicatoria .nombre-autor {
+        font-weight: bold;
+        color: #666666;
+    }
+
+.nombre-autor {
+    font-size: 14px;
+    font-weight: bold;
+    color: #666666;
+}
+
+/* Lista de publicaciones */
+.publicaciones-lista {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.publicacion-card-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.publicacion-card {
+    display: flex;
+    flex-direction: row;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .publicacion-card:hover {
+        transform: scale(1.02);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+
+/* Contenido de la publicación */
+.contenido-container {
+    flex: 2;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.contenido-publicacion {
+    font-size: 14px;
+    color: #666666;
+    margin-bottom: 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3; /* Máximo 3 líneas */
+    -webkit-box-orient: vertical;
+}
+
+/* Meta información de la publicación */
+.meta-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: self-end;
+    font-size: 12px;
+    flex-wrap: nowrap; /* Evita que los contadores se desalineen */
+    gap: 10px; /* Espacio entre el autor y los contadores */
+}
+
+    .meta-info .autor {
+        font-weight: bold;
+        color: #bca08f;
+        /*white-space: nowrap; /* Evita que el nombre ocupe múltiples líneas */
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 60%; /* Limita el espacio para el nombre del autor */
+    }
+
+    .meta-info .contadores {
+        display: flex;
+        gap: 10px; /* Espacio entre los contadores */
+    }
+
+.contadores .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px; /* Espacio entre ícono y número */
+    font-size: 12px;
+    background-color: #dcc8b4;
+    color: #ffffff;
+    padding: 5px 10px;
+    border-radius: 8px;
+}
+
+/* Placeholder de imagen */
+.foto-container {
+    flex: 1;
+    max-width: 150px;
+    min-width: 100px;
+    aspect-ratio: 1 / 1; /* Mantener el contenedor cuadrado */
+    background-color: #f6f4f2; /* Fondo mientras se carga */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.foto-publicacion {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.foto-container img[src="/img/placeholder.png"] {
+    width: 50%;
+    height: auto;
+    animation: spin 1.5s linear infinite; /* Rotación */
+    object-fit: contain; /* Para que el placeholder no se deforme */
+}
+
+/* Animación de rotación */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Estilo para el formulario de creación de publicaciones */
+.publicacion-header {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #bca08f;
+}
+
+.upload-area {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.image-preview img {
+    border-radius: 8px;
+    border: 2px solid #ccc;
+}
+
+/* Detalles de publicación */
+.detalles-publicacion .foto-publicacion-container {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.detalles-publicacion .foto-publicacion {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.detalles-publicacion .contenido-publicacion {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.detalles-publicacion .reacciones-publicacion {
+    display: flex;
+    justify-content: end;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+/* Estilo general para las tarjetas de comentarios */
+.comentario-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Foto y autor del comentario */
+.autor-comentario {
+    display: flex;
+    align-items: center;
+}
+
+.foto-autor {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Contenido del comentario */
+.texto-comentario {
+    font-size: 14px;
+    color: #666666;
+    margin: 0;
+}
+
+/* Meta información y reacciones */
+.meta-reacciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.fechas {
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+    color: #999999;
+}
+
+.fecha-publicacion,
+.fecha-edicion {
+    white-space: nowrap;
+}
+
+/* Reacciones */
+.reacciones-comentario {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-reaccion {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+}
+
+/* Acciones del comentario */
+.acciones-comentario {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+    .meta-reacciones {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .reacciones-comentario {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 576px) {
+    .meta-reacciones {
+        align-items: stretch;
+    }
+
+    .fechas {
+        margin-bottom: 10px;
+    }
+}
+
+
+/* Estilos Base para Botones */
+.btn-nuevo-elemento,
+.btn-primary-custom,
+.btn-secondary-custom,
+.btn-cancel-custom,
+.btn-accent-custom,
+.btn-light-custom,
+.btn-custom {
+    font-size: 1rem; /* Tamaño estándar */
+    font-weight: bold;
+    border-radius: 8px;
+    padding: 10px 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px; /* Espacio entre ícono y texto */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    text-decoration: none;
+}
+
+.btn-nuevo-elemento-sm,
+.btn-primary-custom-sm,
+.btn-secondary-custom-sm,
+.btn-cancel-custom-sm,
+.btn-accent-custom-sm,
+.btn-light-custom-sm,
+.btn-custom-sm {
+    font-size: 0.875rem; /* Tamaño más pequeño */
+    border-radius: 6px; /* Bordes más compactos */
+    padding: 6px 12px; /* Tamaño reducido */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px; /* Espacio reducido entre ícono y texto */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    text-decoration: none;
+}
+
+/* Iconos */
+/*.btn-nuevo-elemento i,*/
+.btn-primary-custom i,
+.btn-secondary-custom i,
+.btn-cancel-custom i,
+.btn-accent-custom i,
+.btn-light-custom i,
+.btn-custom i {
+    font-size: 1.25rem; /* Tamaño uniforme del ícono */
+}
+
+/* Botón de nueva publicación */
+.btn-nuevo-elemento {
+    font-size: 1.25rem;
+    padding: 15px 20px;
+    background-color: #dcc8b4;
+    color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+    .btn-nuevo-elemento:hover {
+        background-color: #bca08f;
+        transform: scale(1.05);
+        text-decoration: none;
+    }
+
+/* Botón de nueva publicación pequeño*/
+.btn-nuevo-elemento-sm {
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 10px 25px;
+    background-color: #dcc8b4;
+    color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+    .btn-nuevo-elemento-sm:hover {
+        background-color: #bca08f;
+        transform: scale(1.05);
+        text-decoration: none;
+    }
+
+/* Botón Primario */
+.btn-primary-custom {
+    color: #ffffff; /* Texto blanco */
+    background-color: #dcc8b4; /* Fondo color primario */
+    border: none;
+}
+
+    .btn-primary-custom:hover {
+        background-color: #bca08f; /* Fondo más oscuro en hover */
+        transform: scale(1.05);
+    }
+
+/* Botón Primario Pequeño */
+.btn-primary-custom-sm {
+    color: #ffffff;
+    background-color: #dcc8b4;
+    border: none;
+}
+
+    .btn-primary-custom-sm:hover {
+        background-color: #bca08f;
+        transform: scale(1.05);
+    }
+
+/* Botón Secundario */
+.btn-secondary-custom {
+    color: #ffffff; /* Texto blanco */
+    background-color: #bca08f; /* Fondo color secundario */
+    border: none;
+}
+
+    .btn-secondary-custom:hover {
+        background-color: #dcc8b4; /* Fondo más claro en hover */
+        transform: scale(1.05);
+    }
+
+/* Botón Secundario Pequeño */
+.btn-secondary-custom-sm {
+    color: #ffffff;
+    background-color: #bca08f;
+    border: none;
+}
+
+    .btn-secondary-custom-sm:hover {
+        background-color: #dcc8b4;
+        transform: scale(1.05);
+    }
+
+/* Botón Accent (Antes Primario) */
+.btn-accent-custom {
+    color: #ffffff; /* Texto blanco */
+    background-color: #8a3836; /* Fondo rojo oscuro */
+    border: none;
+}
+
+    .btn-accent-custom:hover {
+        background-color: #a94442; /* Fondo más oscuro en hover */
+        transform: scale(1.05);
+    }
+
+/* Botón Accent Pequeño */
+.btn-accent-custom-sm {
+    color: #ffffff;
+    background-color: #8a3836;
+    border: none;
+}
+
+    .btn-accent-custom-sm:hover {
+        background-color: #a94442;
+        transform: scale(1.05);
+    }
+
+/* Botón Claro */
+.btn-light-custom {
+    color: #666666; /* Texto gris oscuro */
+    background-color: #f6f4f2; /* Fondo claro */
+    border: 1px solid #ccc; /* Borde claro */
+}
+
+    .btn-light-custom:hover {
+        background-color: #eae6e4; /* Fondo más oscuro en hover */
+        color: #333333; /* Texto más oscuro */
+    }
+
+/* Botón Claro Pequeño */
+.btn-light-custom-sm {
+    color: #666666;
+    background-color: #f6f4f2;
+    border: 1px solid #ccc;
+}
+
+    .btn-light-custom-sm:hover {
+        background-color: #eae6e4;
+        color: #333333;
+    }
+
+/* Botón Cancelar */
+.btn-cancel-custom {
+    color: #ffffff; /* Texto blanco */
+    background-color: #6c757d; /* Fondo gris oscuro */
+    border: none;
+}
+
+    .btn-cancel-custom:hover {
+        background-color: #5a6268; /* Fondo más oscuro en hover */
+        transform: scale(1.05);
+    }
+
+/* Botón Cancelar Pequeño */
+.btn-cancel-custom-sm {
+    color: #ffffff;
+    background-color: #6c757d;
+    border: none;
+}
+
+    .btn-cancel-custom-sm:hover {
+        background-color: #5a6268;
+        transform: scale(1.05);
+    }

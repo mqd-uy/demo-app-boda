@@ -1,0 +1,29 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Admin";
+}
+<h1>Panel admin</h1>
+<h3>Estado app: @ViewBag.Estado</h3>
+
+<a href="/admin/logout">Cerrar sesión admin</a>
+
+<form method="post" action="/admin/previa">
+    <input type="submit" value="Previa" />
+</form>
+<br />
+<br />
+<form method="post" action="/admin/normal">
+    <input type="submit" value="Normal" />
+</form>
+<br />
+<br />
+<form method="post" action="/admin/suspender">
+    <input type="submit" value="Suspender" />
+</form>
+<br />
+<br />
+<form method="post" action="/admin/cancelar">
+    <input type="submit" value="Cancelar" />
+</form>

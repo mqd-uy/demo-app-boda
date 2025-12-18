@@ -1,0 +1,79 @@
+﻿@model AppBoda.Domain.Entities.Usuario
+
+@{
+    ViewData["Title"] = "Registro";
+}
+
+<section class="registro-header text-center mb-4">
+    <h1 class="mb-3">¡Bienvenido a nuestra boda!</h1>
+</section>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <form asp-action="Create" enctype="multipart/form-data" id="registroForm" onsubmit="showUploadIcon()">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <!-- Nombre -->
+            <div class="form-group mb-3">
+                <label asp-for="Nombre" class="form-label">Nombre</label>
+                <input asp-for="Nombre" class="form-control" placeholder="Ingresa tu nombre" required />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+
+            <!-- Sexo -->
+            <div class="form-group mb-3">
+                <label asp-for="Sexo" class="form-label">Sexo</label>
+                <select asp-for="Sexo" class="form-control" asp-items="@ViewBag.SelectOptionsSexo" required>
+                    <option value="" disabled selected>Selecciona tu sexo</option>
+                </select>
+                <span asp-validation-for="Sexo" class="text-danger"></span>
+            </div>
+
+            <!-- Invitado de -->
+            <div class="form-group mb-3">
+                <label asp-for="InvitadoDe" class="form-label">¿De quién eres invitado?</label>
+                <select asp-for="InvitadoDe" class="form-control" asp-items="@ViewBag.SelectOptionsInvitadoDe" required>
+                    <option value="" disabled selected>Selecciona una opción</option>
+                </select>
+                <span asp-validation-for="InvitadoDe" class="text-danger"></span>
+            </div>
+
+            <!-- Parentesco -->
+            <div class="form-group mb-3">
+                <label asp-for="Parentesco" class="form-label">Parentesco</label>
+                <select asp-for="Parentesco" class="form-control" id="parentescoSelect" required>
+                    <option value="" disabled selected>Selecciona tu parentesco</option>
+                </select>
+                <span asp-validation-for="Parentesco" class="text-danger"></span>
+            </div>
+
+
+            <!-- Foto de perfil -->
+            <div class="form-group mb-3">
+                <label class="form-label">Foto de Perfil</label>
+                <div class="upload-area d-flex align-items-center">
+                    <input type="file" id="imageInput" name="fotoPerfil" class="d-none" accept="image/*" required />
+                    <label for="imageInput" class="btn btn-primary-custom">
+                        <i class="fas fa-camera fa-lg"></i> Subir Foto
+                    </label>
+                </div>
+                <div class="image-preview mt-3 d-flex justify-content-center">
+                    <img id="imagePreview" alt="Vista previa de la imagen" style="max-width: 50%; display: none; object-fit: cover; aspect-ratio: 1 / 1;" />
+                </div>
+            </div>
+
+            <!-- Botones -->
+            <div class="form-group text-center">
+                <button id="upload-btn" type="submit" class="btn btn-secondary-custom btn-lg">
+                    <i class="fa-solid fa-user-plus"></i> Registrarse
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    <script src="~/js/compress-images.js" type="module"></script>
+    <script src="~/js/registro.js" defer></script>
+}

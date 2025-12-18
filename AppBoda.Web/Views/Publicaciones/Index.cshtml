@@ -1,0 +1,49 @@
+﻿@model IEnumerable<AppBoda.Domain.Entities.Publicacion>
+
+@{
+    ViewData["Title"] = "Publicaciones";
+}
+
+<section class="publicaciones-header text-center mb-5">
+    <h1 class="mb-3">Publicaciones</h1>
+    <a asp-action="Create" class="btn-nuevo-elemento">
+        <i class="fas fa-camera fa-2x"></i>
+        <span>Nueva Publicación</span>
+    </a>
+</section>
+
+<div>
+    @if (Model.Any())
+    {
+        @foreach (var item in Model.Reverse())
+        {
+            <div class="col mb-4">
+            <a asp-action="Details" asp-route-id="@item.Id" class="publicacion-card-link">
+                <div class="publicacion-card">
+                    <div class="foto-container">
+                        <img src="@item.UrlFoto" alt="Foto de publicación" class="foto-publicacion" onerror="this.onerror=null; this.src='/img/placeholder.png';" />
+                    </div>
+                    <div class="contenido-container">
+                        <p class="contenido-publicacion">@item.Contenido</p>
+                        <div class="meta-info">
+                            <span class="autor">@item.Autor</span>
+                            <div class="contadores">
+                                <span class="badge bg-secondary">
+                                    <i class="fas fa-comment"></i>&nbsp;@item.Comentarios.Count
+                                </span>
+                                <span class="badge bg-secondary">
+                                    <i class="fas fa-heart"></i>&nbsp;@item.Reacciones.Count
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a> 
+            </div>
+        }
+    }
+    else
+    {
+        <p>No hay publicaciones aún.</p>
+    }
+</div>

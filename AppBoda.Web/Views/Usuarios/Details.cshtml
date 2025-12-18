@@ -1,0 +1,61 @@
+﻿@model AppBoda.Domain.Entities.Usuario
+
+@{
+    ViewData["Title"] = "Perfil";
+}
+
+<section class="perfil-header text-center mb-4">
+    <h1 class="mb-3">Perfil de Usuario</h1>
+</section>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <!-- Foto de Perfil -->
+                <div class="mb-3">
+                    <img src="@Model.UrlFotoPerfil" alt="Foto de perfil de @Model.Nombre" class="rounded-circle" style="width: 150px; height: 150px; object-fit: cover;" />
+                </div>
+
+                <!-- Información del Usuario -->
+                <div class="row">
+                    <strong class="autor-">@Model.ToString()</strong>
+                </div>
+                <div>
+                    <ul class="list-group mt-3">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Dedicatoria
+                            <span class="badge text-bg-primary rounded-pill" style="background-color:#bca08f !important;">@(Model.Dedicatoria == null ? "No" : "Si")</span>
+                        </li>
+                        <a asp-action="PublicacionesAutor" asp-controller="Publicaciones" asp-route-id=@Model.Id style="text-decoration: none">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Publicaciones
+                            <span class="badge text-bg-primary rounded-pill" style="background-color:#bca08f !important;">@Model.Publicaciones.Count</span>
+                        </li>
+                        </a>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Comentarios
+                            <span class="badge text-bg-primary rounded-pill" style="background-color:#bca08f !important;">@Model.Comentarios.Count</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+        <!-- Botones -->
+        <div class="d-flex justify-content-between my-3">
+            <!-- Botón para ir hacia atrás -->
+            <button onclick="history.back()" class="btn-cancel-custom-sm">
+                <i class="fas fa-arrow-left"></i> Atrás
+            </button>
+
+            <!-- Botón para editar el perfil -->
+            @if (Model.Id == ViewBag.IdUsuario)
+            {
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn-primary-custom-sm">
+                    <i class="fas fa-edit"></i> Editar
+                </a>
+            }
+        </div>
+    </div>
+</div>

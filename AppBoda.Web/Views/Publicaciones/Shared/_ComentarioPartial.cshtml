@@ -1,0 +1,44 @@
+﻿@model AppBoda.Domain.Entities.Comentario
+
+<div class="comentario-card d-flex flex-column">
+    <a class="publicacion-card-link" asp-controller="Usuarios" asp-action="Details" asp-route-id=@Model.AutorId>
+        <div class="autor-comentario d-flex align-items-center mb-2">
+            <img src=@Model.Autor.UrlFotoPerfil alt="@Model.Autor" class="foto-autor" />
+            <strong class="ms-2">@Model.Autor</strong>
+        </div>
+    </a>
+
+    <div class="contenido-comentario mb-2">
+        <p class="texto-comentario">@Model.Texto</p>
+    </div>
+
+    <div class="meta-reacciones d-flex flex-wrap align-items-start">
+        <div class="fechas flex-grow-1">
+            <small class="fecha-publicacion">Publicado: @Model.FechaCreacion.AddHours(-5).ToString("g")</small>
+            @if (Model.FechaEdicion.HasValue)
+            {
+                <small class="fecha-edicion d-block">Editado: @Model.FechaEdicion?.AddHours(-5).ToString("g")</small>
+            }
+        </div>
+
+        <div class="reacciones-comentario d-flex">
+            <button class="btn btn-light btn-reaccion" onclick="reaccionarComentario(@Model.PublicacionId, @Model.Id, 1)">
+                👍 <span id=@($"contador_c{Model.Id}r1") class="badge bg-primary">@Model.Reacciones.Count(r => r.TipoId == 1)</span>
+            </button>
+            <button class="btn btn-light btn-reaccion" onclick="reaccionarComentario(@Model.PublicacionId, @Model.Id, 2)">
+                ❤️ <span id=@($"contador_c{Model.Id}r2") class="badge bg-danger">@Model.Reacciones.Count(r => r.TipoId == 2)</span>
+            </button>
+            <button class="btn btn-light btn-reaccion" onclick="reaccionarComentario(@Model.PublicacionId, @Model.Id, 3)">
+                😄 <span id=@($"contador_c{Model.Id}r3") class="badge bg-warning">@Model.Reacciones.Count(r => r.TipoId == 3)</span>
+            </button>
+        </div>
+    </div>
+
+    @if (ViewBag.UsuarioId == Model.AutorId)
+    {
+        <div class="acciones-comentario d-flex justify-content-end mt-2">
+            <a asp-action="EditComentario" asp-route-idPublicacion="@Model.PublicacionId" asp-route-idComentario="@Model.Id" class="btn-secondary-custom-sm">Editar</a>
+            <a asp-action="DeleteComentario" asp-route-id="@Model.Id" class="btn-light-custom-sm">Eliminar</a>
+        </div>
+    }
+</div>
